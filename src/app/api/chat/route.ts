@@ -141,7 +141,7 @@ export async function POST(req: Request) {
     }
 
     const result = aiSdk.streamText({
-      model: groq('llama-3.3-70b-versatile') as any,
+      model: groq('openai/gpt-oss-120b') as any,
       system: SYSTEM_PROMPT.content,
       messages: modelMessages,
       maxOutputTokens: 520,
