@@ -6,7 +6,7 @@ const Sports = () => {
     <div className="mx-auto w-full">
       <div className="mb-8">
         <h2 className="text-foreground text-3xl font-semibold md:text-4xl">
-          🏅 Not Just Tech - I'm Built for the Fast Lane
+          🏅 Not Just Tech - I’m Built for the Fast Lane
         </h2>
         <p className="mt-2 text-muted-foreground text-lg">
           (On Wheels, Tables, and Consoles)
@@ -18,7 +18,7 @@ const Sports = () => {
           Before I dove deep into development, I was speeding through life quite literally on skates 🛼. I’ve been skating since childhood and even made it to the national level. It taught me discipline, balance, and how to keep moving forward no matter the bumps (or bruises).
         </p>
         <p>
-          My love for sports didn’t stop there. I’ve proudly captained my college snooker team 🎱—snooker’s actually my all-time favorite. It's a game of precision, patience, and strategy, basically debugging, but with more chalk and cooler posture.
+          My love for sports didn’t stop there. I’ve proudly captained my college snooker team 🎱—snooker’s actually my all-time favorite. It’s a game of precision, patience, and strategy, basically debugging, but with more chalk and cooler posture.
         </p>
         <p>
           On the virtual side of things, I was also part of a professional esports team 🎮. It’s high-speed, high-pressure, and weirdly similar to deploying a complex AI model with zero margin for error.

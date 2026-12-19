@@ -1,82 +1,42 @@
-# 🚀 Portfolio Setup Instructions for Mashfiq
+# Portfolio setup and release checks
 
-## 📋 **Step 1: Install Dependencies**
+## Run locally
 
-Run this command in your terminal:
+1. Install Node.js 24 and pnpm. The December refresh was tested with pnpm 11.
+2. Open a terminal in the directory that contains package.json and pnpm-lock.yaml.
+3. Run `pnpm install --frozen-lockfile` and then `pnpm dev`.
+4. Open [the homepage](http://localhost:3000), [recruiter overview](http://localhost:3000/recruiter) and [chat](http://localhost:3000/chat?query=Projects).
 
-```bash
-pnpm install
+## Optional integrations
+
+For local integration testing, copy .env.example to .env.local. In PowerShell, use `Copy-Item .env.example .env.local`. Enter credentials only in your private environment. Keep this file out of Git.
+
+| Setting | Purpose |
+| --- | --- |
+| GROQ_API_KEY | Server-side generative chat. Missing credentials or an unavailable provider select stored portfolio responses. |
+| TMDB_API_KEY | Movie quiz. The other games have separate handlers. |
+| GITHUB_REPO | Repository used by /api/github-stars. Defaults to NuhashMaq/Portfolio_Maashfiiiiq. |
+| GITHUB_TOKEN | Optional higher GitHub API limits for the star count. |
+
+The Groq model name lives in src/app/api/chat/route.ts. Questions sent to the configured provider can include recent conversation context. The chat page also accepts a query in the URL. Avoid including sensitive information. Keep analytics configuration under review when changing the production domain.
+
+## Verify before publishing
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm verify
 ```
 
-This will install the Groq SDK and other dependencies.
+The verification script runs a separate local server with model inference disabled. It checks routes, portfolio images, the résumé, 15 saved answers and rejection of malformed message lists. To inspect the production UI manually, use `pnpm start`.
 
-## 🔐 **Step 2: Set Up Environment Variables**
+- Open each gallery item, inspect its full-size media, close with Escape and verify the focus position.
+- Test dark mode and the navigation on desktop and a narrow screen. Check the Bengali event title and résumé download.
+- Revisit a /chat?query= link and check a follow-up. With a configured provider, confirm a real streamed answer independently of the deterministic tests.
+- Keep the sample-size caveats on the ranking and gesture projects. Label the fictional OMS dashboard data. Keep any previous employer or student records out of screenshots.
+- When updating the résumé, replace both matching files in public/ and adjust src/data/resume.ts. A local PDF utility can generate the preview with `pdftoppm -png -f 1 -l 1 -singlefile -scale-to 1400 public/Resume_Mashfiq_Naushad_AI.pdf public/Resume_Mashfiq_Naushad_AI`.
 
-Create a file called `.env.local` in your project root with this content:
+## Release
 
-```env
-# Groq API Configuration
-GROQ_API_KEY=your_actual_groq_api_key_here
-
-# TMDB API for movie game mode
-TMDB_API_KEY=your_tmdb_api_key_here
-
-# GitHub stats integration
-GITHUB_REPO=NuhashMaq/Portfolio_Maashfiiiiq
-GITHUB_TOKEN=your_optional_github_token
-
-# Environment
-NODE_ENV=development
-```
-
-**Replace placeholder values with your real API keys before running the app.**
-
-## 🎯 **Step 3: Test Locally**
-
-Run the development server:
-
-```bash
-pnpm dev
-```
-
-Visit `http://localhost:3000` to test your portfolio.
-
-## 🚀 **Step 4: Deploy to Vercel**
-
-1. **Push to GitHub** (if not already done)
-2. **Connect to Vercel**:
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Set Node.js version to `20.x`
-   - Add environment variables: `GROQ_API_KEY`, `TMDB_API_KEY`, `GITHUB_REPO`, and optional `GITHUB_TOKEN`
-3. **Deploy!**
-
-## ✅ **What's Included:**
-
-- ✅ **Personal Information**: Mashfiq Naushad
-- ✅ **Contact Details**: Email, phone, LinkedIn, GitHub, Instagram
-- ✅ **AI Personality**: Customized with Mashfiq's background and experience
-- ✅ **API Integration**: Switched to Groq
-- ✅ **Professional Experience**: All your internships and projects
-- ✅ **Skills**: Data science, AI, machine learning focus
-
-## 🎨 **Next Steps:**
-
-1. **Add your projects** (I'll help you with this)
-2. **Customize colors** (if desired)
-3. **Add your own logo** (when ready)
-4. **Test the AI chat** functionality
-
-## 📈 **Monitoring Checklist:**
-
-1. Open `http://localhost:3000/api/health` and verify `status: ok`
-2. Run `pnpm health:check` to validate endpoint availability from script
-3. Add production health check in your uptime monitor of choice
-4. Keep `GROQ_API_KEY` and monitoring secrets only in environment settings
-
-## 🔧 **Troubleshooting:**
-
-If you see linter errors about missing modules:
-1. Make sure you ran `pnpm install`
-2. Restart your development server
-3. The errors should disappear after installation
+Push a feature branch to the existing repository and inspect the comparison against main. If previews are configured, check that preview before merging. The Next.js build uses the root folder. Add any provider keys separately through the hosting dashboard. Keep production secrets outside the repository and the rebuild brief. After an approved release, check /api/health and the main visitor flows on the deployed domain.

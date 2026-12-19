@@ -148,14 +148,10 @@ function GithubButton({
   const isInView = useInView(ref, inViewOptions);
 
   useEffect(() => {
-    if (targetStars === null) return;
-    if (useInViewTrigger) {
-      if (isInView && !hasAnimated) {
-        startAnimation();
-      }
-    } else if (autoAnimate && !hasAnimated) {
-      startAnimation();
-    }
+    const shouldStart = useInViewTrigger ? isInView : autoAnimate;
+    if (!shouldStart || hasAnimated || targetStars === null) return;
+    const frame = requestAnimationFrame(startAnimation);
+    return () => cancelAnimationFrame(frame);
   }, [
     autoAnimate,
     useInViewTrigger,
