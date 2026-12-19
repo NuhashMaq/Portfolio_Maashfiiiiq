@@ -9,12 +9,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs",
     "health:check": "node -e \"fetch('http://localhost:3000/api/health').then(async r=>{const body=await r.text();if(!r.ok){console.error(body);process.exit(1)}console.log(body)})\""
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.31",
     "@ai-sdk/react": "^3.0.138",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/noto-sans-bengali": "^5.3.1",
     "@lordicon/react": "^1.10.1",
     "@radix-ui/react-avatar": "^1.1.3",
     "@radix-ui/react-collapsible": "^1.1.3",

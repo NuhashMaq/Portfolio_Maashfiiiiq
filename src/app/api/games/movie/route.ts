@@ -85,7 +85,7 @@ export async function GET() {
     const data = await res.json();
     const results = Array.isArray(data?.results) ? data.results : [];
     const valid: MovieItem[] = results.filter(
-      (m: any): m is MovieItem =>
+      (m: Partial<MovieItem>): m is MovieItem =>
         typeof m?.title === 'string' &&
         (typeof m?.backdrop_path === 'string' || typeof m?.poster_path === 'string')
     );

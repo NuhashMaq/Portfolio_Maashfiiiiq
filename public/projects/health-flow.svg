@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<title>Smart Rural Health Assistant processing steps</title>
+<rect width="1000" height="620" fill="#d2f4e6"/>
+<g fill="#12483b" font-family="sans-serif" text-anchor="middle">
+<text x="500" y="96" font-size="24" letter-spacing="5">BILINGUAL TRIAGE PROTOTYPE</text>
+<path d="M500 185V500" stroke="#498475" stroke-width="5" stroke-dasharray="9 9"/>
+<rect x="175" y="154" width="650" height="92" fill="white" rx="46"/>
+<text x="500" y="212" font-size="32">Bangla or English symptom text</text>
+<rect x="175" y="300" width="650" height="92" fill="white" rx="46"/>
+<text x="500" y="358" font-size="32">TF-IDF features and classification</text>
+<rect x="175" y="446" width="650" height="92" fill="#12483b" rx="46"/>
+<text x="500" y="504" font-size="32" fill="white">Rule-based severity triage</text>
+</g></svg>

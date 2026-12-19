@@ -1,68 +1,47 @@
-import { Analytics } from "@vercel/analytics/react"
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
-import Script from "next/script";
-import "./globals.css";
+import { Analytics } from '@vercel/analytics/react';
+import type { Metadata } from 'next';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
+import { profile } from '@/data/profile';
+import Script from 'next/script';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/noto-sans-bengali';
+import './globals.css';
+import './portfolio.css';
 
-// Load Inter font for non-Apple devices
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
+const title = profile.name + ' — AI Engineer · Search & LLM Evaluation';
 export const metadata: Metadata = {
-  title: "Mashfiq Naushad Portfolio",
-  description: "Interactive portfolio with an AI-powered Memoji that answers questions about me, my skills, and my experience",
-  keywords: [
-    "Mashfiq Naushad", 
-    "Portfolio", 
-    "Developer", 
-    "AI", 
-    "Interactive", 
-    "Memoji", 
-    "Web Development",
-    "Full Stack",
-    "Next.js",
-    "React"
-  ],
-  authors: [
-    {
-      name: "Mashfiq Naushad",
-    },
-  ],
-  creator: "Mashfiq Naushad",
+  metadataBase: new URL(profile.site),
+  title,
+  description: profile.intro,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    title: "Mashfiq Naushad Portfolio",
-    description: "Interactive portfolio with an AI-powered Memoji that answers questions about me",
-    siteName: "Mashfiq Naushad Portfolio",
-  },
-  icons: {
-    icon: [
-      {
-        url: "/logo.png",
-        sizes: "any",
-      }
+    title,
+    description: profile.intro,
+    type: 'website',
+    siteName: profile.name,
+    images: [
+      { url: '/ProfilePic1.jpg', width: 1071, height: 1071, alt: profile.name },
     ],
-    shortcut: "/logo.png?v=4",
-    apple: "/apple-touch-icon.svg?v=2",
   },
+  twitter: {
+    card: 'summary',
+    title,
+    description: profile.intro,
+    images: ['/ProfilePic1.jpg'],
+  },
+  icons: { icon: '/logo.png', apple: '/logo.png' },
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <link rel="icon" href="/logo.png" sizes="any" />
         {/* Google Analytics */}
         <Script
           async
@@ -82,35 +61,16 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={cn(
-          // "min-h-screen bg-background font-sans antialiased",
-          "min-h-screen bg-white text-black dark:bg-black dark:text-white font-sans antialiased transition-colors duration-500 ease-in-out",
-          inter.variable,
-        )}
-      >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem={false}
         >
-          <main className="relative flex min-h-screen flex-col overflow-hidden">
-            <div className="pointer-events-none fixed inset-x-0 bottom-0 z-0 flex justify-center overflow-hidden">
-              <div
-                className="bg-gradient-to-b from-neutral-700/16 to-neutral-500/0 bg-clip-text text-[5.5rem] leading-none font-black text-transparent select-none dark:from-white/24 dark:to-white/0 sm:text-[10rem] lg:text-[16rem]"
-                style={{ marginBottom: '-1rem' }}
-              >
-                Mashfiq
-              </div>
-            </div>
-
-            <div className="relative z-10 flex min-h-screen flex-col">
-              {children}
-            </div>
-          </main>
+          {children}
           <Toaster />
         </ThemeProvider>
-        <Analytics />
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );

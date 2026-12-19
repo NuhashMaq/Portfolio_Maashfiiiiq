@@ -1,5 +1,5 @@
 export async function GET() {
-  const repo = process.env.GITHUB_REPO || 'vercel/next.js';
+  const repo = process.env.GITHUB_REPO || 'NuhashMaq/Portfolio_Maashfiiiiq';
   const token = process.env.GITHUB_TOKEN;
   const repoUrl = `https://api.github.com/repos/${repo}`;
 

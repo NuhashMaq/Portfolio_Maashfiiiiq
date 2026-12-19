@@ -94,7 +94,7 @@ export async function GET() {
     const results = Array.isArray(data?.results) ? data.results : [];
 
     const valid: SongItem[] = results.filter(
-      (r: any): r is SongItem =>
+      (r: Partial<SongItem>): r is SongItem =>
         typeof r?.trackName === 'string' &&
         typeof r?.artistName === 'string' &&
         typeof r?.previewUrl === 'string'

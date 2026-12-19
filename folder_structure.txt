@@ -1,58 +1,40 @@
-.
-├── assets
-│   └── readme-photo.png
-├── components.json
-├── eslint.config.mjs
-├── folder_structure.txt
-├── LICENSE
-├── next-env.d.ts
-├── next.config.ts
-├── package.json
-├── pnpm-lock.yaml
-├── postcss.config.mjs
-├── public
-│   ├── avatar-landing.png
-│   ├── favicon.svg
-│   ├── final_memojis_ios.mp4
-│   ├── final_memojis.webm
-│   ├── landing-memojis.png
-│   ├── logo.png
-│   ├── Plant_disease_detectionwebsite.png
-│   ├── avatar-landing.png
-│   ├── profile-main.jpg
-│   ├── Resume_Mashfiq_Naushad_AI.pdf
-│   └── Resume_Mashfiq_Naushad_AI.png
-├── README.md
-├── SETUP_INSTRUCTIONS.md
-├── src
-│   ├── app
-│   │   ├── api
-│   │   ├── chat
-│   │   ├── glob.css
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components
-│   │   ├── chat
-│   │   ├── contact.tsx
-│   │   ├── crazy.tsx
-│   │   ├── FluidCursor.tsx
-│   │   ├── InternshipCard.tsx
-│   │   ├── magicui
-│   │   ├── photos.tsx
-│   │   ├── presentation.tsx
-│   │   ├── projects
-│   │   ├── resume.tsx
-│   │   ├── skills.tsx
-│   │   ├── sport.tsx
-│   │   ├── theme-provider.tsx
-│   │   ├── ui
-│   │   └── welcome-modal.tsx
-│   ├── hooks
-│   │   ├── use-FluidCursor.tsx
-│   │   └── use-outside-click.tsx
-│   └── lib
-│       └── utils.ts
-└── tsconfig.json
-
-14 directories, 42 files
+Portfolio_Maashfiiiiq
+  README.md                      Repository guide and edit map
+  MEMORY.md                      Dated content and future portfolio brief
+  SETUP_INSTRUCTIONS.md          Local run, verification and release
+  scripts/verify.mjs             Local production smoke tests
+  public/
+    ProfilePic1.jpg              Main portrait
+    landing-memojis.png          Chat avatar
+    logo.png                     Monogram
+    Resume_Mashfiq_Naushad_AI.*  Résumé PDF and preview PNG
+    projects/                    Captures, diagrams and archived images
+  src/
+    data/                        Shared public portfolio records
+      profile.ts                 Personal and education details
+      experience.ts              Professional roles
+      projects.ts                Case studies, metrics, links and media
+      leadership.ts              Roles and event production
+      certifications.ts          Training and credentials
+      research.ts                Studies and results
+      skills.ts                  Technical groups
+      resume.ts                  File paths and revision
+      answers.ts                 Topic matching and stored answers
+    app/
+      layout.tsx                 Metadata, fonts and theme
+      page.tsx                   Home
+      portfolio.css              Site and responsive styles
+      globals.css                Tailwind and theme variables
+      recruiter/page.tsx         Hiring overview
+      chat/page.tsx              Chat entry
+      api/chat/                  Server prompt and streaming route
+      api/games/                 Music, movies and chess
+      api/health/                Health endpoint
+      api/github-stars/          Repository stars endpoint
+    components/
+      navigation.tsx             Header, navigation and question box
+      profile-sections.tsx       Biography and portfolio sections
+      projects/gallery.tsx       Project grid and detail dialogs
+      chat/chat.tsx              Conversation view and prompts
+      chat/games-explorer.tsx    Game picker
+      ui/                        Reusable components
